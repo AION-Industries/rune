@@ -29,6 +29,19 @@ impl Host {
         let app = &mut *self.app;
         let scale = l.window.scale_factor() as f32;
         let (phase, cancelled) = gesture_step(phase);
+        // NEXUS: Ctrl+wheel (and touchpad pinch) reaches the app as Ctrl+'=' / Ctrl+'-'.
+        if self.mods.control_key() {
+            let dy = match delta {
+                winit::event::MouseScrollDelta::LineDelta(_, y) => y,
+                winit::event::MouseScrollDelta::PixelDelta(p) => p.y as f32,
+            };
+            if dy != 0.0 {
+                let key = crate::Key::Command(if dy > 0.0 { '=' } else { '-' });
+                app.rt_mut().key(crate::KeyEvent { key, mods: crate::Mods::CTRL });
+                l.window.request_redraw();
+            }
+            return;
+        }
         if app.has_pointer_map() && app.rt().pointer_left() {
             match phase {
                 crate::GesturePhase::Began => app.rt_mut().wheel_began(),
