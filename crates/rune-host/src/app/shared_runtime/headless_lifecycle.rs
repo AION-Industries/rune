@@ -716,6 +716,7 @@ impl<S: 'static> HeadlessLifecyclePriv<S> for Runtime<S> {
             rt.cancel_file_dialogs();
             rt.cancel_shares();
             rt.cancel_user_presence();
+            rt.cancel_payments();
             rt.cancel_pointer();
             rt.set_live_visible(false);
         });

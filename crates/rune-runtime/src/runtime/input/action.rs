@@ -181,6 +181,8 @@ use queue::{handler_name_for, stall_path};
     Shared(crate::share::DoneFn, crate::ShareResult),
     /// A `Tx::request_user_presence` callback's id and outcome.
     UserPresence(u64, crate::UserPresenceResult),
+    /// A `Tx::pay` callback's id and outcome.
+    Payment(u64, crate::PaymentResult),
     /// A `Tx::open_url_then` callback and what came of the open.
     UrlOpened(
         crate::open_url::OpenedFn,

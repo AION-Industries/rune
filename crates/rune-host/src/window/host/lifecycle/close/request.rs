@@ -201,6 +201,7 @@ impl Host {
             self.app.file_dialog_cancel(&mut self.file_dialog);
             if crate::runtime::hooks::share_registered() { self.app.share_cancel(); }
             if crate::runtime::hooks::user_presence_registered() { self.app.user_presence_cancel(); }
+            if crate::runtime::hooks::payment_registered() { self.app.payment_cancel(); }
         }
         if exit_now {
             event_loop.exit();

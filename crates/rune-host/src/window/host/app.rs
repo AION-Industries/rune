@@ -334,6 +334,10 @@ impl dyn WindowApp + '_ {
         self.driver(|rt, app| rt.cancel_user_presence(app));
     }
 
+    #[doc(hidden)] pub fn payment_cancel(&mut self) {
+        self.driver(|rt, app| rt.cancel_payments(app));
+    }
+
     #[doc(hidden)] pub fn frame_capture_cancel(&mut self, error: crate::CaptureError) {
         self.driver(|rt, app| rt.cancel_frame_captures(app, error));
     }

@@ -288,6 +288,7 @@ impl InCanvasManager {
                                 let _ = rt.host.window_keep_awake.take();
                                 let _ = rt.host.window_inhibit_shortcuts.take();
                                 rt.refuse_user_presence();
+                                rt.refuse_payment("payment sheets are unavailable on web");
                                 (
                                     rt.host.window_frame.take(),
                                     rt.host.window_size_limits.take(),

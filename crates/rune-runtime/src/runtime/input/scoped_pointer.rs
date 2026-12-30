@@ -56,6 +56,7 @@ impl RuntimeCore {
             cold.file_dialogs.clear();
             cold.shares.clear();
             cold.user_presence.clear();
+            cold.payments.clear();
             cold.open_paths.clear();
             cold.open_with_paths.clear();
             cold.trash_paths.clear();

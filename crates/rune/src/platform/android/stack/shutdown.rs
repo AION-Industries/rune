@@ -49,6 +49,7 @@ impl PageStack {
                 page.cancel_frame_captures(crate::CaptureError::WindowClosed);
                 page.cancel_file_dialogs();
                 page.cancel_user_presence();
+                page.cancel_payments();
                 page.cancel_shares();
                 page.run_on_close(env.clone(), &wake);
                 page.mark_closed();
@@ -61,6 +62,7 @@ impl PageStack {
                 page.cancel_frame_captures(crate::CaptureError::WindowClosed);
                 page.cancel_file_dialogs();
                 page.cancel_user_presence();
+                page.cancel_payments();
                 page.cancel_shares();
                 page.mark_closed();
             }
@@ -70,6 +72,7 @@ impl PageStack {
         {
             self.pending_pick_owner = None;
             self.pending_presence_owner = None;
+            self.pending_payment_owner = None;
         }
         self.slots.clear();
         self.pending_saved_states.clear();

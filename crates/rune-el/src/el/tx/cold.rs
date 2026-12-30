@@ -232,6 +232,7 @@ tx_cold_fields! {
             file_dialogs: Vec<crate::file_dialog::Call>,
             shares: Vec<crate::share::Call>,
             user_presence: Vec<crate::user_presence::Call>,
+            payments: Vec<crate::pay::Call>,
             superseded_copy_images: Vec<CopyImageCallback>,
             /// `Tx::send_key`, in order.
             keys: Vec<crate::KeyEvent>,

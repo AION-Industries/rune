@@ -154,6 +154,7 @@ impl PageStack {
         }
         page.cancel_file_dialogs();
         page.cancel_user_presence();
+        page.cancel_payments();
         page.cancel_shares();
         page.mark_closed();
         self.cancel_active_share_for_slot(slot);
@@ -161,6 +162,8 @@ impl PageStack {
         if self.pending_pick_owner.is_some_and(|(_, owner)| owner == slot) { self.pending_pick_owner = None; }
         #[cfg(target_os = "android")]
         if self.pending_presence_owner.is_some_and(|(_, owner)| owner == slot) { self.pending_presence_owner = None; }
+        #[cfg(target_os = "android")]
+        if self.pending_payment_owner.is_some_and(|(_, owner)| owner == slot) { self.pending_payment_owner = None; }
         if !keep {
             self.slots[slot] = None;
         }

@@ -173,6 +173,7 @@ use super::*;
         Action::FileDialog(..) => "a file dialog callback",
         Action::Shared(..) => "a `share` callback",
         Action::UserPresence(..) => "a `request_user_presence` callback",
+        Action::Payment(..) => "a `pay` callback",
         Action::UrlOpened(..) => "an `open_url_then` callback",
         Action::OpenWithDone(..) => "an `open_paths_with` callback",
         Action::Trashed(..) => "a `trash_paths` callback",

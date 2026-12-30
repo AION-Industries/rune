@@ -48,6 +48,7 @@ impl Host {
             self.app.file_dialog_cancel(&mut self.file_dialog);
             if crate::runtime::hooks::share_registered() { self.app.share_cancel(); }
             if crate::runtime::hooks::user_presence_registered() { self.app.user_presence_cancel(); }
+            if crate::runtime::hooks::payment_registered() { self.app.payment_cancel(); }
             crate::quit::cleanup::queue_pending_quit(after, crate::QuitReason::User, true);
             if self.app.rt().needs_commit()
                 && let Some(w) = self.shown_win()
@@ -142,6 +143,7 @@ impl Host {
             self.app.file_dialog_cancel(&mut self.file_dialog);
             if crate::runtime::hooks::share_registered() { self.app.share_cancel(); }
             if crate::runtime::hooks::user_presence_registered() { self.app.user_presence_cancel(); }
+            if crate::runtime::hooks::payment_registered() { self.app.payment_cancel(); }
             self.app.frame_capture_cancel(crate::CaptureError::WindowClosed);
             self.cancel_window_after_presented();
             self.app.rt_mut().reset_window_focus();
@@ -621,6 +623,7 @@ impl Host {
         self.app.file_dialog_cancel(&mut self.file_dialog);
         if crate::runtime::hooks::share_registered() { self.app.share_cancel(); }
         if crate::runtime::hooks::user_presence_registered() { self.app.user_presence_cancel(); }
+        if crate::runtime::hooks::payment_registered() { self.app.payment_cancel(); }
         self.app.frame_capture_cancel(crate::CaptureError::WindowClosed);
         self.cancel_window_after_presented();
         self.app.rt_mut().cancel_pointer();
@@ -689,6 +692,7 @@ impl Host {
                 }
                 if crate::runtime::hooks::share_registered() { state.app.share_cancel(); }
                 if crate::runtime::hooks::user_presence_registered() { state.app.user_presence_cancel(); }
+                if crate::runtime::hooks::payment_registered() { state.app.payment_cancel(); }
                 state.app.frame_capture_cancel(crate::CaptureError::WindowClosed);
                 state.app.rt_mut().cancel_pointer();
                 *state.startup_error = Some(format!("could not create the window {key}: {error}"));
@@ -750,6 +754,7 @@ impl Host {
     state.app.file_dialog_cancel(state.file_dialog);
     if crate::runtime::hooks::share_registered() { state.app.share_cancel(); }
     if crate::runtime::hooks::user_presence_registered() { state.app.user_presence_cancel(); }
+    if crate::runtime::hooks::payment_registered() { state.app.payment_cancel(); }
     state.app.frame_capture_cancel(crate::CaptureError::WindowClosed);
     state.app.rt_mut().cancel_pointer();
 

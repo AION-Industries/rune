@@ -180,6 +180,11 @@ pub(in crate::platform::ios) trait IosApp {
     fn take_share(&mut self, waker: Waker) -> Option<crate::share::Shown>;
     fn take_look_up(&mut self) -> Option<crate::LookUpRequest>;
     fn cancel_shares(&mut self);
+    #[cfg(feature = "pay")]
+    fn take_payment(&mut self) -> Option<(u64, crate::PaymentRequest)>;
+    #[cfg(feature = "pay")]
+    fn answer_payment(&mut self, id: u64, result: crate::PaymentResult);
+    fn cancel_payments(&mut self);
     fn current_system_chrome(&self) -> crate::SystemChrome;
     fn take_system_chrome_change(&mut self) -> Option<crate::SystemChrome>;
     fn take_inspect_socket(&mut self) -> Option<String>;
