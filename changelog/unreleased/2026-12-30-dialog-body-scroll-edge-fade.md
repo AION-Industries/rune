@@ -1,0 +1,1 @@
+- `rune-kit`: added opt-in `Dialog::body_scroll_edge_fade(f32)` (default `0.0`, sanitizing negative and non-finite values to `0.0`) to apply `El::scroll_edge_fade` to the built-in scrollable dialog body viewport in both `body_padded(false)` and `body_padded(true)` modes.
